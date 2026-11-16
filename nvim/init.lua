@@ -1,5 +1,11 @@
 -- This file simply bootstraps the installation of Lazy.nvim and then calls other files for execution
 -- This file doesn't necessarily need to be touched, BE CAUTIOUS editing this file and proceed at your own risk.
+
+-- Windows: `vim.fn.executable()` probes every PATH entry once per PATHEXT extension, so a lookup
+-- that misses costs (entries x extensions) file stats. AstroNvim makes ~20 such lookups at startup.
+-- Drop the rarely used extensions (.VBS/.JS/.WSF/.MSC/.CPL etc.) for this nvim process only.
+if vim.fn.has "win32" == 1 then vim.env.PATHEXT = ".COM;.EXE;.BAT;.CMD" end
+
 local lazypath = vim.env.LAZY or vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 
 if not (vim.env.LAZY or (vim.uv or vim.loop).fs_stat(lazypath)) then

@@ -8,6 +8,9 @@ return {
     init = function()
       vim.g.vimtex_compiler_method = "latexmk"
       vim.g.vimtex_compiler_latexmk_engines = { _ = "-lualatex" }
+      -- intermediate files (.aux .log .bbl .fls .fdb_latexmk ...) go to ./build;
+      -- the PDF and .synctex.gz stay next to main.tex so SumatraPDF forward/inverse search keeps working
+      vim.g.vimtex_compiler_latexmk = { aux_dir = "build_latex" }
 
       vim.g.vimtex_view_general_viewer = "S:/Dev/Tools/SumatraPDF/SumatraPDF.exe"
       vim.g.vimtex_view_general_options = "-reuse-instance -forward-search @tex @line @pdf"

@@ -88,7 +88,15 @@ return {
           end,
           desc = "CD to current file's directory",
         },
-        ["<M-'>"] = { function() require("toggleterm").toggle() end, desc = "toggle term open" },
+        -- terminal toggle: <C-'> (AstroNvim default) only works in terminals with extended key support,
+        -- so <C-\> is the portable fallback (sent by every terminal). Same key toggles from t/i modes below.
+        ["<C-\\>"] = { '<Cmd>execute v:count . "ToggleTerm"<CR>', desc = "Toggle terminal" },
+      },
+      t = {
+        ["<C-\\>"] = { "<Cmd>ToggleTerm<CR>", desc = "Toggle terminal" },
+      },
+      i = {
+        ["<C-\\>"] = { "<Esc><Cmd>ToggleTerm<CR>", desc = "Toggle terminal" },
 
         -- tables with just a `desc` key will be registered with which-key if it's installed
         -- this is useful for naming menus
